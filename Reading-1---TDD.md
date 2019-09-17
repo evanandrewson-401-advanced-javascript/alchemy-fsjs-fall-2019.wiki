@@ -9,7 +9,9 @@ There are three steps in TDD. First, you write a test and make sure it fails. Th
 ## Example from https://jrsinclair.com/articles/2016/gentle-introduction-to-javascript-tdd-intro/
 
 Here is some sample code for the three steps, taken from an article by James Sinclair.
+
 1. Red - fails because the function is not yet defined.
+
 `var FlickrFetcher = require('./flickr-fetcher.js');`
 
 `describe('#photoObjToURL()', function() {`
@@ -32,6 +34,7 @@ Here is some sample code for the three steps, taken from an article by James Sin
 `});`
 
 2. Green - passes with the most simple code, returning the expected result in the associated exported function
+
 `var FlickrFetcher;`
 
 `FlickrFetcher = {`
@@ -41,6 +44,7 @@ Here is some sample code for the three steps, taken from an article by James Sin
 `};`
 
 3. Refactor - passes for all cases
+
 `// flickr-fetcher.js`
 `FlickrFetcher = {`
     `photoObjToURL: function(photoObj) {`
