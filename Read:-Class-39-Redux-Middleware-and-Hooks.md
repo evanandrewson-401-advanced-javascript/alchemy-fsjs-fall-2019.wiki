@@ -1,0 +1,10 @@
+* Middleware is some code you can put between the framework receiving a request, and the framework generating a response.
+* The best feature of middleware is that it's composable in a chain. You can use multiple independent third-party middleware in a single project.
+* The implementation of applyMiddleware() that ships with Redux:
+1. It only exposes a subset of the store API to the middleware: dispatch(action) and getState().
+2. It does a bit of trickery to make sure that if you call store.dispatch(action) from your middleware instead of next(action), the action will actually travel the whole middleware chain again, including the current middleware. This is useful for asynchronous middleware, as we have seen previously. There is one caveat when calling dispatch during setup, described below.
+3. To ensure that you may only apply middleware once, it operates on createStore() rather than on store itself. Instead of (store, middlewares) => store, its signature is (...middlewares) => (createStore) => createStore.
+* React's new "hooks" APIs give function components the ability to use local component state, execute side effects, and more.
+* React Redux now offers a set of hook APIs as an alternative to the existing connect() Higher Order Component. These APIs allow you to subscribe to the Redux store and dispatch actions, without having to wrap your components in connect().
+* useSelector() allows you to extract data from the Redux store state, using a selector function. The selector is approximately equivalent to the mapStateToProps argument to connect conceptually. There are some small differences in how it computes whether a rerender is necessary or not.
+* useDispatch() returns a reference to the dispatch function from the Redux store. You may use it to dispatch actions as needed. 
